@@ -39,7 +39,7 @@ export default function InputForm({ userEmail, dropdowns = {}, onDataSubmit, onB
     "ADMIN_BACKOFFICE", "PROCESSING BACKOFFICE", "COORDINATOR BACKOFFICE",
     "SPV", "TRANSPORTER", "SPRINTER PICKUP", "IMPLAN PROCESSING",
     "SPRINTER DELIVERY", "MONITORING/OWNER", "SALES/MARKETING",
-    "ED", "MDP", "DP CC", "OTHER ISI DI KETERANGAN"
+    "ED", "MDP", "ADMIN CC", "OTHER ISI DI KETERANGAN"
   ];
 
   const rmList = dropdowns?.rm || dropdowns?.RM || [];
@@ -146,7 +146,7 @@ export default function InputForm({ userEmail, dropdowns = {}, onDataSubmit, onB
         'OTHER. ISI DIKETERANGAN',
         'ED',
         'MDP',
-        'DP CC',
+        'ADMIN CC',
         'POSISI',
         'ADMIN RETUR'
       ];
