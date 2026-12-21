@@ -333,7 +333,7 @@ export default function InputForm({ userEmail, dropdowns = {}, onDataSubmit, onB
     } else {
       setFormData(initialForm);
     }
-  }, [initialData, userEmail, dropdowns]);
+  }, [initialData, userEmail]);
 
   const handleChange = (e) => {
     let { name, value } = e.target;

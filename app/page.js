@@ -71,7 +71,13 @@ export default function HomePage() {
       if (rawData.submissions) {
         setSubmissions(rawData.submissions);
         if (rawData.allowedEmails) setAllowedEmails(rawData.allowedEmails);
-        if (rawData.dropdowns) setDropdowns(rawData.dropdowns);
+        if (rawData.dropdowns) {
+          setDropdowns((prev) =>
+            JSON.stringify(prev) === JSON.stringify(rawData.dropdowns)
+              ? prev
+              : rawData.dropdowns
+          );
+        }
         
         // Handle restriction flags from backend
         const allowInput = rawData.canInput !== undefined ? rawData.canInput : true;
