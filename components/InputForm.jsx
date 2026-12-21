@@ -30,7 +30,9 @@ export default function InputForm({ userEmail, dropdowns = {}, onDataSubmit, onB
     nama_pic: '',
     koordinator: '',
     posisi_merekomendasikan: '',
-    keterangan: ''
+    keterangan: '',
+    hasil_ujian_neop: '',
+    foto_pod_training: ''
   };
 
   const [formData, setFormData] = useState(initialForm);
@@ -41,6 +43,11 @@ export default function InputForm({ userEmail, dropdowns = {}, onDataSubmit, onB
     "SPRINTER DELIVERY", "MONITORING/OWNER", "SALES/MARKETING",
     "ED", "MDP", "ADMIN CC", "OTHER ISI DI KETERANGAN"
   ];
+
+  const POSISI_WAJIB_TRAINING = ['ADMIN_BACKOFFICE', 'ED', 'MDP', 'ADMIN CC', 'ADMIN_CC'];
+  const isTrainingRequired = POSISI_WAJIB_TRAINING.includes(
+    String(formData.posisi || '').toUpperCase().trim()
+  );
 
   const rmList = dropdowns?.rm || dropdowns?.RM || [];
   const dpList = dropdowns?.nama_dp || dropdowns?.dp || [];
@@ -94,6 +101,8 @@ export default function InputForm({ userEmail, dropdowns = {}, onDataSubmit, onB
           koordinator: row['KOORDINATOR'] || row['koordinator'] || '',
           posisi_merekomendasikan: row['POSISI YANG MEREKOMENDASIKAN'] || row['posisi_merekomendasikan'] || '',
           keterangan: row['KETERANGAN'] || row['keterangan'] || '',
+          hasil_ujian_neop: row['UPLOAD HASIL UJIAN NEOP'] || row['hasil_ujian_neop'] || '',
+          foto_pod_training: row['FOTO POD TRAINING'] || row['foto_pod_training'] || '',
         }));
 
         if (onBulkSubmit) {
@@ -183,6 +192,8 @@ export default function InputForm({ userEmail, dropdowns = {}, onDataSubmit, onB
         { header: 'KOORDINATOR', key: 'koordinator', width: 20 },
         { header: 'POSISI YANG MEREKOMENDASIKAN', key: 'posisi_merekomendasikan', width: 30 },
         { header: 'KETERANGAN', key: 'keterangan', width: 25 },
+        { header: 'UPLOAD HASIL UJIAN NEOP', key: 'hasil_ujian_neop', width: 35 },
+        { header: 'FOTO POD TRAINING', key: 'foto_pod_training', width: 35 },
       ];
 
       // 4. Baris Contoh Data
@@ -316,6 +327,8 @@ export default function InputForm({ userEmail, dropdowns = {}, onDataSubmit, onB
         koordinator: getVal(['koordinator', 'KOORDINATOR']),
         posisi_merekomendasikan: getVal(['posisi_merekomendasikan', 'POSISI YANG MEREKOMENDASIKAN']),
         keterangan: getVal(['keterangan', 'KETERANGAN']),
+        hasil_ujian_neop: getVal(['hasil_ujian_neop', 'UPLOAD HASIL UJIAN NEOP']),
+        foto_pod_training: getVal(['foto_pod_training', 'FOTO POD TRAINING']),
       });
     } else {
       setFormData(initialForm);
@@ -566,6 +579,49 @@ export default function InputForm({ userEmail, dropdowns = {}, onDataSubmit, onB
             <label className="block text-xs font-semibold text-gray-600 mb-1">22. KETERANGAN</label>
             <input type="text" name="keterangan" placeholder="Catatan" value={formData.keterangan} onChange={handleChange} disabled={!session.isActive} className="w-full p-2.5 bg-white text-slate-900 placeholder:text-slate-400 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 focus:outline-none transition-all" />
           </div>
+
+          {/* 23 & 24. DOKUMEN WAJIB TRAINING (HANYA MUNCUL UNTUK ADMIN_BACKOFFICE, ED, MDP, ADMIN CC) */}
+          {isTrainingRequired && (
+            <div className="md:col-span-2 lg:col-span-3 grid grid-cols-1 md:grid-cols-2 gap-4 p-4 bg-indigo-50/70 border border-indigo-200 rounded-xl mt-2">
+              <div className="md:col-span-2">
+                <p className="text-xs font-bold text-indigo-800">
+                  📌 Dokumen Wajib Training untuk Posisi: {formData.posisi}
+                </p>
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-gray-700 mb-1">
+                  23. UPLOAD HASIL UJIAN NEOP (Link Drive) <span className="text-rose-500">*</span>
+                </label>
+                <input
+                  type="url"
+                  name="hasil_ujian_neop"
+                  placeholder="https://drive.google.com/..."
+                  value={formData.hasil_ujian_neop}
+                  onChange={handleChange}
+                  disabled={!session.isActive}
+                  required={isTrainingRequired}
+                  className="w-full p-2.5 bg-white text-slate-900 placeholder:text-slate-400 border border-indigo-200 rounded-xl text-xs focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 focus:outline-none transition-all"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-gray-700 mb-1">
+                  24. FOTO POD TRAINING (Link Drive) <span className="text-rose-500">*</span>
+                </label>
+                <input
+                  type="url"
+                  name="foto_pod_training"
+                  placeholder="https://drive.google.com/..."
+                  value={formData.foto_pod_training}
+                  onChange={handleChange}
+                  disabled={!session.isActive}
+                  required={isTrainingRequired}
+                  className="w-full p-2.5 bg-white text-slate-900 placeholder:text-slate-400 border border-indigo-200 rounded-xl text-xs focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 focus:outline-none transition-all"
+                />
+              </div>
+            </div>
+          )}
 
           <div className="md:col-span-2 lg:col-span-3 flex justify-end mt-4">
             <button

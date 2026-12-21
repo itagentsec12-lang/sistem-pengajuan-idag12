@@ -88,7 +88,8 @@ export default function Dashboard({ submissions = [], userEmail = '', isMonitor 
       alert('Gagal: Nama sheet/tanggal tidak terdeteksi untuk data ini. Harap pilih tanggal spesifik di filter.');
       return;
     }
-    const confirmMsg = `Ubah status ${targetField === 'check_hr' ? 'HR' : 'IT'} untuk ${item.nama_lengkap} menjadi ${newStatus}?`;
+    const roleLabel = targetField === 'check_hr' ? 'HR' : targetField === 'check_it' ? 'IT' : 'Trainer';
+    const confirmMsg = `Ubah status ${roleLabel} untuk ${item.nama_lengkap} menjadi ${newStatus}?`;
     if (!window.confirm(confirmMsg)) return;
 
     setUpdatingId(`${item.rowIndex}-${targetField}`);
@@ -459,6 +460,38 @@ export default function Dashboard({ submissions = [], userEmail = '', isMonitor 
               <div><p className="text-[11px] font-semibold text-slate-400 uppercase">Posisi</p><p className="font-bold text-slate-900 mt-0.5">{selectedDetail.posisi || '-'}</p></div>
               <div><p className="text-[11px] font-semibold text-slate-400 uppercase">Check HR</p><StatusBadge status={selectedDetail.check_hr} /></div>
               <div><p className="text-[11px] font-semibold text-slate-400 uppercase">Check IT</p><StatusBadge status={selectedDetail.check_it} /></div>
+              <div>
+                <p className="text-[11px] font-semibold text-slate-400 uppercase">Verifikasi Trainer</p>
+                <StatusBadge status={selectedDetail.verifikasi_trainer || 'PENDING'} />
+              </div>
+
+              {selectedDetail.hasil_ujian_neop && (
+                <div className="col-span-2">
+                  <p className="text-[11px] font-semibold text-slate-400 uppercase">Hasil Ujian NEOP</p>
+                  <a
+                    href={selectedDetail.hasil_ujian_neop}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="text-indigo-600 underline font-semibold mt-0.5 inline-block"
+                  >
+                    Lihat Hasil Ujian NEOP
+                  </a>
+                </div>
+              )}
+
+              {selectedDetail.foto_pod_training && (
+                <div className="col-span-2">
+                  <p className="text-[11px] font-semibold text-slate-400 uppercase">Foto POD Training</p>
+                  <a
+                    href={selectedDetail.foto_pod_training}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="text-indigo-600 underline font-semibold mt-0.5 inline-block"
+                  >
+                    Lihat Foto POD Training
+                  </a>
+                </div>
+              )}
               <div className="col-span-2">
                 <p className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Alamat</p>
                 <p className="font-medium text-slate-800 mt-0.5">{selectedDetail.alamat || '-'}</p>
