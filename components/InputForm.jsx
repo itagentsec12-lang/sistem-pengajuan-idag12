@@ -585,7 +585,7 @@ export default function InputForm({ userEmail, dropdowns = {}, onDataSubmit, onB
             <div className="md:col-span-2 lg:col-span-3 grid grid-cols-1 md:grid-cols-2 gap-4 p-4 bg-indigo-50/70 border border-indigo-200 rounded-xl mt-2">
               <div className="md:col-span-2">
                 <p className="text-xs font-bold text-indigo-800">
-                  📌 Dokumen Wajib Training untuk Posisi: {formData.posisi}
+                  📌 Dokumen Wajib Training untuk Posisi: ADMIN_BACKOFFICE, ED, MDP, ADMIN CC
                 </p>
               </div>
 
