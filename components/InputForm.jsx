@@ -28,7 +28,7 @@ export default function InputForm({ userEmail, dropdowns = {}, onDataSubmit, onB
     nama_merekomendasikan: '',
     nik_merekomendasikan: '',
     nama_pic: '',
-    koordinator: '',
+    no_tlp_pic: '',
     posisi_merekomendasikan: '',
     keterangan: '',
     hasil_ujian_neop: '',
@@ -98,7 +98,7 @@ export default function InputForm({ userEmail, dropdowns = {}, onDataSubmit, onB
           nama_merekomendasikan: row['NAMA YANG MEREKOMENDASIKAN'] || row['nama_merekomendasikan'] || '',
           nik_merekomendasikan: row['NIK KTP YANG MEREKOMENDASIKAN'] || row['nik_merekomendasikan'] || '',
           nama_pic: row['NAMA PIC'] || row['nama_pic'] || '',
-          koordinator: row['KOORDINATOR'] || row['koordinator'] || '',
+          no_tlp_pic: String(row['NO TLP PIC'] || row['NOMOR TELPON PIC'] || row['KOORDINATOR'] || row['no_tlp_pic'] || ''),
           posisi_merekomendasikan: row['POSISI YANG MEREKOMENDASIKAN'] || row['posisi_merekomendasikan'] || '',
           keterangan: row['KETERANGAN'] || row['keterangan'] || '',
           hasil_ujian_neop: row['UPLOAD HASIL UJIAN NEOP'] || row['hasil_ujian_neop'] || '',
@@ -189,7 +189,7 @@ export default function InputForm({ userEmail, dropdowns = {}, onDataSubmit, onB
         { header: 'NAMA YANG MEREKOMENDASIKAN', key: 'nama_merekomendasikan', width: 30 },
         { header: 'NIK KTP YANG MEREKOMENDASIKAN', key: 'nik_merekomendasikan', width: 30 },
         { header: 'NAMA PIC', key: 'nama_pic', width: 20 },
-        { header: 'KOORDINATOR', key: 'koordinator', width: 20 },
+        { header: 'NO TLP PIC', key: 'no_tlp_pic', width: 20 },
         { header: 'POSISI YANG MEREKOMENDASIKAN', key: 'posisi_merekomendasikan', width: 30 },
         { header: 'KETERANGAN', key: 'keterangan', width: 25 },
         { header: 'UPLOAD HASIL UJIAN NEOP', key: 'hasil_ujian_neop', width: 35 },
@@ -217,7 +217,7 @@ export default function InputForm({ userEmail, dropdowns = {}, onDataSubmit, onB
         nama_merekomendasikan: 'BUDI',
         nik_merekomendasikan: '3671012345670002',
         nama_pic: 'ANDI',
-        koordinator: 'EKO',
+        no_tlp_pic: '081234567890',
         posisi_merekomendasikan: 'SPV',
         keterangan: 'Pengajuan Baru'
       });
@@ -324,7 +324,7 @@ export default function InputForm({ userEmail, dropdowns = {}, onDataSubmit, onB
         nama_merekomendasikan: getVal(['nama_merekomendasikan', 'NAMA YANG MEREKOMENDASIKAN']),
         nik_merekomendasikan: getVal(['nik_merekomendasikan', 'NIK KTP YANG MEREKOMENDASIKAN']),
         nama_pic: getVal(['nama_pic', 'NAMA PIC']),
-        koordinator: getVal(['koordinator', 'KOORDINATOR']),
+        no_tlp_pic: getVal(['no_tlp_pic', 'NO TLP PIC', 'NOMOR TELPON PIC', 'koordinator', 'KOORDINATOR']),
         posisi_merekomendasikan: getVal(['posisi_merekomendasikan', 'POSISI YANG MEREKOMENDASIKAN']),
         keterangan: getVal(['keterangan', 'KETERANGAN']),
         hasil_ujian_neop: getVal(['hasil_ujian_neop', 'UPLOAD HASIL UJIAN NEOP']),
@@ -562,10 +562,18 @@ export default function InputForm({ userEmail, dropdowns = {}, onDataSubmit, onB
             <input type="text" name="nama_pic" placeholder="Nama PIC" value={formData.nama_pic} onChange={handleChange} disabled={!session.isActive} className="w-full p-2.5 bg-white text-slate-900 placeholder:text-slate-400 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 focus:outline-none transition-all" />
           </div>
 
-          {/* 20. KOORDINATOR */}
+          {/* 20. NOMOR TELPON PIC */}
           <div>
-            <label className="block text-xs font-semibold text-gray-600 mb-1">20. KOORDINATOR</label>
-            <input type="text" name="koordinator" placeholder="Nama Koordinator" value={formData.koordinator} onChange={handleChange} disabled={!session.isActive} className="w-full p-2.5 bg-white text-slate-900 placeholder:text-slate-400 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 focus:outline-none transition-all" />
+            <label className="block text-xs font-semibold text-gray-600 mb-1">20. NOMOR TELPON PIC</label>
+            <input
+              type="text"
+              name="no_tlp_pic"
+              placeholder="08xxxxxxxxxx"
+              value={formData.no_tlp_pic}
+              onChange={handleChange}
+              disabled={!session.isActive}
+              className="w-full p-2.5 bg-white text-slate-900 placeholder:text-slate-400 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 focus:outline-none transition-all"
+            />
           </div>
 
           {/* 21. POSISI MEREKOMENDASIKAN */}
