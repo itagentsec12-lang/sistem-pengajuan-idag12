@@ -94,9 +94,9 @@ export default function InputForm({ userEmail, dropdowns = {}, onDataSubmit, onB
           posisi: row['POSISI'] || row['posisi'] || 'ADMIN_BACKOFFICE',
           paket_besar: row['ISI JIKA PAKET BESAR'] || row['paket_besar'] || '',
           nama_lengkap: String(row['NAMA LENGKAP (Kapital)'] || row['nama_lengkap'] || '').toUpperCase(),
+          no_ktp: String(row['NO KTP (16 Angka)'] || row['no_ktp'] || '').trim(),
           tanggal_lahir: String(row['TANGGAL LAHIR'] || row['tanggal_lahir'] || '').trim(),
           pendidikan_terakhir: String(row['PENDIDIKAN TERAKHIR'] || row['pendidikan_terkahir'] || '').trim(),
-          no_ktp: String(row['NO KTP (16 Angka)'] || row['no_ktp'] || '').trim(),
           nohp: String(row['NO HP'] || row['nohp'] || ''),
           email: row['EMAIL'] || row['email'] || userEmail || '',
           link_ktp: row['LINK FOTO KTP (DRIVE)'] || row['link_ktp'] || '',
@@ -188,9 +188,9 @@ export default function InputForm({ userEmail, dropdowns = {}, onDataSubmit, onB
         { header: 'POSISI', key: 'posisi', width: 25 },
         { header: 'ISI JIKA PAKET BESAR', key: 'paket_besar', width: 22 },
         { header: 'NAMA LENGKAP (Kapital)', key: 'nama_lengkap', width: 30 },
+        { header: 'NO KTP (16 Angka)', key: 'no_ktp', width: 22 },
         { header: 'TANGGAL LAHIR', key: 'tanggal_lahir', width: 18 },
         { header: 'PENDIDIKAN TERAKHIR', key: 'pendidikan_terakhir', width: 22 },
-        { header: 'NO KTP (16 Angka)', key: 'no_ktp', width: 22 },
         { header: 'NO HP', key: 'nohp', width: 18 },
         { header: 'EMAIL', key: 'email', width: 25 },
         { header: 'LINK FOTO KTP (DRIVE)', key: 'link_ktp', width: 35 },
@@ -267,7 +267,7 @@ export default function InputForm({ userEmail, dropdowns = {}, onDataSubmit, onB
           allowBlank: true,
           formulae: [posisiRange]
         };
-        worksheet.getCell(`M${i}`).dataValidation = {
+        worksheet.getCell(`N${i}`).dataValidation = {
           type: 'list',
           allowBlank: true,
           formulae: [pendidikanRange]
@@ -533,9 +533,16 @@ export default function InputForm({ userEmail, dropdowns = {}, onDataSubmit, onB
             <input type="text" name="nama_lengkap" placeholder="Sesuai KTP" value={formData.nama_lengkap} onChange={handleChange} disabled={!session.isActive} required className="w-full p-2.5 bg-white text-slate-900 placeholder:text-slate-400 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 focus:outline-none transition-all" />
           </div>
 
+
+          {/* 12. NO KTP */}
+          <div>
+            <label className="block text-xs font-semibold text-gray-600 mb-1">12. NO KTP (16 Angka)</label>
+            <input type="text" name="no_ktp" maxLength={16} placeholder="16 Digit NIK" value={formData.no_ktp} onChange={handleChange} onBlur={handleNikBlur} disabled={!session.isActive} required className="w-full p-2.5 bg-white text-slate-900 placeholder:text-slate-400 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 focus:outline-none transition-all" />
+          </div>
+
           {/* TANGGAL LAHIR */}
           <div>
-            <label className="block text-xs font-semibold text-gray-600 mb-1">12. TANGGAL LAHIR</label>
+            <label className="block text-xs font-semibold text-gray-600 mb-1">13. TANGGAL LAHIR</label>
             <input
               type="date"
               name="tanggal_lahir"
@@ -549,7 +556,7 @@ export default function InputForm({ userEmail, dropdowns = {}, onDataSubmit, onB
 
           {/* PENDIDIKAN TERAKHIR */}
           <div>
-            <label className="block text-xs font-semibold text-gray-600 mb-1">13. PENDIDIKAN TERAKHIR</label>
+            <label className="block text-xs font-semibold text-gray-600 mb-1">14. PENDIDIKAN TERAKHIR</label>
             <select
               name="pendidikan_terakhir"
               value={formData.pendidikan_terakhir}
@@ -565,11 +572,7 @@ export default function InputForm({ userEmail, dropdowns = {}, onDataSubmit, onB
             </select>
           </div>
 
-          {/* 14. NO KTP */}
-          <div>
-            <label className="block text-xs font-semibold text-gray-600 mb-1">14. NO KTP (16 Angka)</label>
-            <input type="text" name="no_ktp" maxLength={16} placeholder="16 Digit NIK" value={formData.no_ktp} onChange={handleChange} onBlur={handleNikBlur} disabled={!session.isActive} required className="w-full p-2.5 bg-white text-slate-900 placeholder:text-slate-400 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 focus:outline-none transition-all" />
-          </div>
+
 
           {/* 15. NO HP */}
           <div>
