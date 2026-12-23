@@ -20,6 +20,8 @@ export default function InputForm({ userEmail, dropdowns = {}, onDataSubmit, onB
     posisi: 'ADMIN_BACKOFFICE',
     paket_besar: '',
     nama_lengkap: '',
+    tanggal_lahir: '',
+    pendidikan_terakhir: '',
     no_ktp: '',
     nohp: '',
     email: userEmail || '',
@@ -43,6 +45,8 @@ export default function InputForm({ userEmail, dropdowns = {}, onDataSubmit, onB
     "SPRINTER DELIVERY", "MONITORING/OWNER", "SALES/MARKETING",
     "ED", "MDP", "ADMIN CC", "OTHER ISI DI KETERANGAN"
   ];
+
+  const pendidikanOptions = ["SD", "SMP", "SMA", "Diploma", "S1", "S2", "S3/Doktor"];
 
   const POSISI_WAJIB_TRAINING = ['ADMIN_BACKOFFICE', 'ED', 'MDP', 'ADMIN CC', 'ADMIN_CC'];
   const isTrainingRequired = POSISI_WAJIB_TRAINING.includes(
@@ -90,6 +94,8 @@ export default function InputForm({ userEmail, dropdowns = {}, onDataSubmit, onB
           posisi: row['POSISI'] || row['posisi'] || 'ADMIN_BACKOFFICE',
           paket_besar: row['ISI JIKA PAKET BESAR'] || row['paket_besar'] || '',
           nama_lengkap: String(row['NAMA LENGKAP (Kapital)'] || row['nama_lengkap'] || '').toUpperCase(),
+          tanggal_lahir: String(row['TANGGAL LAHIR'] || row['tanggal_lahir'] || '').trim(),
+          pendidikan_terakhir: String(row['PENDIDIKAN TERAKHIR'] || row['pendidikan_terkahir'] || '').trim(),
           no_ktp: String(row['NO KTP (16 Angka)'] || row['no_ktp'] || '').trim(),
           nohp: String(row['NO HP'] || row['nohp'] || ''),
           email: row['EMAIL'] || row['email'] || userEmail || '',
@@ -181,6 +187,8 @@ export default function InputForm({ userEmail, dropdowns = {}, onDataSubmit, onB
         { header: 'POSISI', key: 'posisi', width: 25 },
         { header: 'ISI JIKA PAKET BESAR', key: 'paket_besar', width: 22 },
         { header: 'NAMA LENGKAP (Kapital)', key: 'nama_lengkap', width: 30 },
+        { header: 'TANGGAL LAHIR', key: 'tanggal_lahir', width: 18 },
+        { header: 'PENDIDIKAN TERAKHIR', key: 'pendidikan_terakhir', width: 22 },
         { header: 'NO KTP (16 Angka)', key: 'no_ktp', width: 22 },
         { header: 'NO HP', key: 'nohp', width: 18 },
         { header: 'EMAIL', key: 'email', width: 25 },
@@ -316,6 +324,8 @@ export default function InputForm({ userEmail, dropdowns = {}, onDataSubmit, onB
         posisi: matchOptionValue(rawPosisi, posisiOptions) || 'ADMIN_BACKOFFICE',
         paket_besar: matchOptionValue(rawPaket, ['TR', 'MTR']),
         nama_lengkap: getVal(['nama_lengkap', 'NAMA LENGKAP (Kapital)']),
+        tanggal_lahir: getVal(['tanggal_lahir', 'TANGGAL LAHIR']),
+        pendidikan_terakhir: getVal(['pendidikan_terakhir', 'PENDIDIKAN TERAKHIR']),
         no_ktp: getVal(['no_ktp', 'NO KTP (16 Angka)']),
         nohp: getVal(['nohp', 'NO HP']),
         email: getVal(['email', 'EMAIL']) || userEmail || '',
@@ -415,7 +425,7 @@ export default function InputForm({ userEmail, dropdowns = {}, onDataSubmit, onB
         <div className="flex justify-between items-center mb-6 border-b pb-4">
           <div>
             <h2 className="text-lg font-bold text-gray-800">✍️ Form Pengajuan Manual</h2>
-            <p className="text-xs text-gray-500">Isi 22 kolom informasi di bawah ini.</p>
+            <p className="text-xs text-gray-500">Isi 24 kolom informasi di bawah ini.</p>
           </div>
         </div>
 
@@ -514,57 +524,89 @@ export default function InputForm({ userEmail, dropdowns = {}, onDataSubmit, onB
             <input type="text" name="nama_lengkap" placeholder="Sesuai KTP" value={formData.nama_lengkap} onChange={handleChange} disabled={!session.isActive} required className="w-full p-2.5 bg-white text-slate-900 placeholder:text-slate-400 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 focus:outline-none transition-all" />
           </div>
 
-          {/* 12. NO KTP */}
+          {/* TANGGAL LAHIR */}
           <div>
-            <label className="block text-xs font-semibold text-gray-600 mb-1">12. NO KTP (16 Angka)</label>
+            <label className="block text-xs font-semibold text-gray-600 mb-1">12. TANGGAL LAHIR</label>
+            <input
+              type="date"
+              name="tanggal_lahir"
+              value={formData.tanggal_lahir}
+              onChange={handleChange}
+              disabled={!session.isActive}
+              required
+              className="w-full p-2.5 bg-white text-slate-900 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 focus:outline-none transition-all"
+            />
+          </div>
+
+          {/* PENDIDIKAN TERAKHIR */}
+          <div>
+            <label className="block text-xs font-semibold text-gray-600 mb-1">13. PENDIDIKAN TERAKHIR</label>
+            <select
+              name="pendidikan_terakhir"
+              value={formData.pendidikan_terakhir}
+              onChange={handleChange}
+              disabled={!session.isActive}
+              required
+              className="w-full p-2.5 bg-white text-slate-900 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 focus:outline-none transition-all"
+            >
+              <option value="">-- Pilih Pendidikan --</option>
+              {pendidikanOptions.map((opt, i) => (
+                <option key={i} value={opt}>{opt}</option>
+              ))}
+            </select>
+          </div>
+
+          {/* 14. NO KTP */}
+          <div>
+            <label className="block text-xs font-semibold text-gray-600 mb-1">14. NO KTP (16 Angka)</label>
             <input type="text" name="no_ktp" maxLength={16} placeholder="16 Digit NIK" value={formData.no_ktp} onChange={handleChange} onBlur={handleNikBlur} disabled={!session.isActive} required className="w-full p-2.5 bg-white text-slate-900 placeholder:text-slate-400 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 focus:outline-none transition-all" />
           </div>
 
-          {/* 13. NO HP */}
+          {/* 15. NO HP */}
           <div>
-            <label className="block text-xs font-semibold text-gray-600 mb-1">13. NO HP</label>
+            <label className="block text-xs font-semibold text-gray-600 mb-1">15. NO HP</label>
             <input type="text" name="nohp" placeholder="08xxxxxxxxxx" value={formData.nohp} onChange={handleChange} disabled={!session.isActive} required className="w-full p-2.5 bg-white text-slate-900 placeholder:text-slate-400 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 focus:outline-none transition-all" />
           </div>
 
-          {/* 14. EMAIL */}
+          {/* 16. EMAIL */}
           <div>
-            <label className="block text-xs font-semibold text-gray-600 mb-1">14. EMAIL</label>
+            <label className="block text-xs font-semibold text-gray-600 mb-1">16. EMAIL</label>
             <input type="email" name="email" value={formData.email} onChange={handleChange} disabled={!session.isActive} className="w-full p-2.5 bg-white text-slate-900 placeholder:text-slate-400 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 focus:outline-none transition-all" />
           </div>
 
-          {/* 15. LINK FOTO KTP */}
+          {/* 17. LINK FOTO KTP */}
           <div>
-            <label className="block text-xs font-semibold text-gray-600 mb-1">15. LINK FOTO KTP (DRIVE)</label>
+            <label className="block text-xs font-semibold text-gray-600 mb-1">17. LINK FOTO KTP (DRIVE)</label>
             <input type="url" name="link_ktp" placeholder="https://drive.google.com/..." value={formData.link_ktp} onChange={handleChange} disabled={!session.isActive} className="w-full p-2.5 bg-white text-slate-900 placeholder:text-slate-400 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 focus:outline-none transition-all" />
           </div>
 
-          {/* 16. ALAMAT */}
+          {/* 18. ALAMAT */}
           <div>
-            <label className="block text-xs font-semibold text-gray-600 mb-1">16. ALAMAT</label>
+            <label className="block text-xs font-semibold text-gray-600 mb-1">18. ALAMAT</label>
             <input type="text" name="alamat" placeholder="Alamat Domisili" value={formData.alamat} onChange={handleChange} disabled={!session.isActive} className="w-full p-2.5 bg-white text-slate-900 placeholder:text-slate-400 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 focus:outline-none transition-all" />
           </div>
 
-          {/* 17. NAMA MEREKOMENDASIKAN */}
+          {/* 19. NAMA MEREKOMENDASIKAN */}
           <div>
-            <label className="block text-xs font-semibold text-gray-600 mb-1">17. NAMA YANG MEREKOMENDASIKAN</label>
+            <label className="block text-xs font-semibold text-gray-600 mb-1">19. NAMA YANG MEREKOMENDASIKAN</label>
             <input type="text" name="nama_merekomendasikan" placeholder="Nama Perekomendasi" value={formData.nama_merekomendasikan} onChange={handleChange} disabled={!session.isActive} className="w-full p-2.5 bg-white text-slate-900 placeholder:text-slate-400 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 focus:outline-none transition-all" />
           </div>
 
-          {/* 18. NIK MEREKOMENDASIKAN */}
+          {/* 20. NIK MEREKOMENDASIKAN */}
           <div>
-            <label className="block text-xs font-semibold text-gray-600 mb-1">18. NIK KTP YANG MEREKOMENDASIKAN</label>
+            <label className="block text-xs font-semibold text-gray-600 mb-1">20. NIK KTP YANG MEREKOMENDASIKAN</label>
             <input type="text" name="nik_merekomendasikan" placeholder="NIK Perekomendasi" value={formData.nik_merekomendasikan} onChange={handleChange} disabled={!session.isActive} className="w-full p-2.5 bg-white text-slate-900 placeholder:text-slate-400 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 focus:outline-none transition-all" />
           </div>
 
-          {/* 19. NAMA PIC */}
+          {/* 21. NAMA PIC */}
           <div>
-            <label className="block text-xs font-semibold text-gray-600 mb-1">19. NAMA PIC</label>
+            <label className="block text-xs font-semibold text-gray-600 mb-1">21. NAMA PIC</label>
             <input type="text" name="nama_pic" placeholder="Nama PIC" value={formData.nama_pic} onChange={handleChange} disabled={!session.isActive} className="w-full p-2.5 bg-white text-slate-900 placeholder:text-slate-400 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 focus:outline-none transition-all" />
           </div>
 
-          {/* 20. NOMOR TELPON PIC */}
+          {/* 22. NOMOR TELPON PIC */}
           <div>
-            <label className="block text-xs font-semibold text-gray-600 mb-1">20. NOMOR TELPON PIC</label>
+            <label className="block text-xs font-semibold text-gray-600 mb-1">22. NOMOR TELPON PIC</label>
             <input
               type="text"
               name="no_tlp_pic"
@@ -576,19 +618,19 @@ export default function InputForm({ userEmail, dropdowns = {}, onDataSubmit, onB
             />
           </div>
 
-          {/* 21. POSISI MEREKOMENDASIKAN */}
+          {/* 23. POSISI MEREKOMENDASIKAN */}
           <div>
-            <label className="block text-xs font-semibold text-gray-600 mb-1">21. POSISI YANG MEREKOMENDASIKAN</label>
+            <label className="block text-xs font-semibold text-gray-600 mb-1">23. POSISI YANG MEREKOMENDASIKAN</label>
             <input type="text" name="posisi_merekomendasikan" placeholder="Posisi Perekomendasi" value={formData.posisi_merekomendasikan} onChange={handleChange} disabled={!session.isActive} className="w-full p-2.5 bg-white text-slate-900 placeholder:text-slate-400 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 focus:outline-none transition-all" />
           </div>
 
-          {/* 22. KETERANGAN */}
+          {/* 24. KETERANGAN */}
           <div>
-            <label className="block text-xs font-semibold text-gray-600 mb-1">22. KETERANGAN</label>
+            <label className="block text-xs font-semibold text-gray-600 mb-1">24. KETERANGAN</label>
             <input type="text" name="keterangan" placeholder="Catatan" value={formData.keterangan} onChange={handleChange} disabled={!session.isActive} className="w-full p-2.5 bg-white text-slate-900 placeholder:text-slate-400 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 focus:outline-none transition-all" />
           </div>
 
-          {/* 23 & 24. DOKUMEN WAJIB TRAINING (HANYA MUNCUL UNTUK ADMIN_BACKOFFICE, ED, MDP, ADMIN CC) */}
+          {/* 25 & 26. DOKUMEN WAJIB TRAINING (HANYA MUNCUL UNTUK ADMIN_BACKOFFICE, ED, MDP, ADMIN CC) */}
           {isTrainingRequired && (
             <div className="md:col-span-2 lg:col-span-3 grid grid-cols-1 md:grid-cols-2 gap-4 p-4 bg-indigo-50/70 border border-indigo-200 rounded-xl mt-2">
               <div className="md:col-span-2">
@@ -599,7 +641,7 @@ export default function InputForm({ userEmail, dropdowns = {}, onDataSubmit, onB
 
               <div>
                 <label className="block text-xs font-semibold text-gray-700 mb-1">
-                  23. UPLOAD HASIL UJIAN NEOP (Link Drive) <span className="text-rose-500">*</span>
+                  25. UPLOAD HASIL UJIAN NEOP (Link Drive) <span className="text-rose-500">*</span>
                 </label>
                 <input
                   type="url"
@@ -615,7 +657,7 @@ export default function InputForm({ userEmail, dropdowns = {}, onDataSubmit, onB
 
               <div>
                 <label className="block text-xs font-semibold text-gray-700 mb-1">
-                  24. FOTO POD TRAINING (Link Drive) <span className="text-rose-500">*</span>
+                  26. FOTO POD TRAINING (Link Drive) <span className="text-rose-500">*</span>
                 </label>
                 <input
                   type="url"
