@@ -173,6 +173,7 @@ export default function InputForm({ userEmail, dropdowns = {}, onDataSubmit, onB
       ownerlessList.forEach((val, idx) => { listSheet.getCell(`C${idx + 1}`).value = val; });
       mitraList.forEach((val, idx) => { listSheet.getCell(`D${idx + 1}`).value = val; });
       posisiList.forEach((val, idx) => { listSheet.getCell(`E${idx + 1}`).value = val; });
+      pendidikanOptions.forEach((val, idx) => { listSheet.getCell(`F${idx + 1}`).value = val; });
 
       // 3. Setup Header Kolom Utama
       worksheet.columns = [
@@ -217,6 +218,8 @@ export default function InputForm({ userEmail, dropdowns = {}, onDataSubmit, onB
         posisi: 'SPRINTER DELIVERY',
         paket_besar: '',
         nama_lengkap: 'ABDUL RIZAL MUSLIM',
+        tanggal_lahir: '1998-05-12',
+        pendidikan_terakhir: 'SMA',
         no_ktp: '3671012345670001',
         nohp: '081234567890',
         email: userEmail || 'user@gmail.com',
@@ -236,6 +239,7 @@ export default function InputForm({ userEmail, dropdowns = {}, onDataSubmit, onB
       const ownerlessRange = `Lists!$C$1:$C$${ownerlessList.length}`;
       const mitraRange = `Lists!$D$1:$D$${mitraList.length}`;
       const posisiRange = `Lists!$E$1:$E$${posisiList.length}`;
+      const pendidikanRange = `Lists!$F$1:$F$${pendidikanOptions.length}`;
 
       for (let i = 2; i <= 100; i++) {
         worksheet.getCell(`A${i}`).dataValidation = {
@@ -262,6 +266,11 @@ export default function InputForm({ userEmail, dropdowns = {}, onDataSubmit, onB
           type: 'list',
           allowBlank: true,
           formulae: [posisiRange]
+        };
+        worksheet.getCell(`M${i}`).dataValidation = {
+          type: 'list',
+          allowBlank: true,
+          formulae: [pendidikanRange]
         };
       }
 
